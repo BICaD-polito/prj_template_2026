@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────
+# LOCAL development configuration
+# ─────────────────────────────────────────────
+
+environment: local
+
+data:
+  raw_dir: data/01-raw
+  preprocessed_dir: data/02-preprocessed
+  features_dir: data/03-features
+  predictions_dir: data/04-predictions
+
+model:
+  name: my_model
+  version: "1.0.0"
+  # Add model hyperparameters here
+  params:
+    learning_rate: 0.001
+    n_estimators: 100
+    random_state: 42
+
+training:
+  test_size: 0.2
+  validation_size: 0.1
+  batch_size: 32
+  epochs: 10
+
+logging:
+  level: DEBUG
+  log_to_file: false

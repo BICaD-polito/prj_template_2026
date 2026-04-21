@@ -1,151 +1,285 @@
-[//]: # (Code of the project)
-<h1 align="center">
-    Id course-Id project-Subject
-</h1>
+# 🤖 ML Project Template
 
-### 🔴 Project team
-[//]: # (Authors of the project)
-
-| Student ID | Name   | Surname  |
-|------------|--------|----------|
-| sXXXXXX    | Name   | Surname1 |
-| sXXXXXX    | Name   | Surname2 |
-| sXXXXXX    | Name   | Surname3 |
-| sXXXXXX    | Name   | Surname4 |
+A clean, opinionated starter template for machine learning projects.  
+Clone it, fill in the `TODO` stubs, and ship.
 
 ---
 
-# Title
-[//]: # (Title of project)
+## 📁 Project Structure
 
-## ❓ Problem analyzed
-[//]: # (Short description of the problem)
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vulputate felis sit amet velit mattis, in efficitur turpis gravida. Maecenas lobortis congue ante vitae luctus. Proin quis accumsan felis, at eleifend justo. Duis aliquet libero ac libero imperdiet, quis iaculis sapien aliquet. Proin aliquam purus ante, id convallis nibh hendrerit at. Morbi non libero a dolor sodales viverra in vel sapien. Suspendisse ut auctor mauris, non dignissim lorem. Aliquam laoreet lorem lectus, suscipit feugiat risus viverra vel. Praesent purus metus, iaculis eget lectus et, molestie hendrerit magna.
-
-| ![Test 1](test.jpeg) | ![Test 2](test.jpeg) | ![Test 3](test.jpeg) |
-|:--------------------:|:--------------------:|:--------------------:|
-|     *Caption 1*      |     *Caption 2*      |     *Caption 3*      |
-
-## 🎯 Approach to solution
-[//]: # (Short description of the solution adopted)
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vulputate felis sit amet velit mattis, in efficitur turpis gravida. Maecenas lobortis congue ante vitae luctus. Proin quis accumsan felis, at eleifend justo. Duis aliquet libero ac libero imperdiet, quis iaculis sapien aliquet. Proin aliquam purus ante, id convallis nibh hendrerit at. Morbi non libero a dolor sodales viverra in vel sapien. Suspendisse ut auctor mauris, non dignissim lorem. Aliquam laoreet lorem lectus, suscipit feugiat risus viverra vel. Praesent purus metus, iaculis eget lectus et, molestie hendrerit magna.
+```
+ml-project-template/
+│
+├── config/                        # Environment-specific configuration
+│   ├── local.yaml                 # Local development settings
+│   └── prod.yaml                  # Production settings
+│
+├── data/                          # Data at each stage of the pipeline
+│   ├── 01-raw/                    # Original, unmodified source data
+│   ├── 02-preprocessed/           # Cleaned and standardised data
+│   ├── 03-features/               # Feature-engineered datasets
+│   └── 04-predictions/            # Model output / inference results
+│
+├── entrypoint/                    # CLI entry points (run these directly)
+│   ├── train.py                   # Kick off the training pipeline
+│   └── inference.py               # Run the model on new data
+│
+├── notebooks/                     # Jupyter notebooks for exploration
+│   ├── EDA.ipynb                  # Exploratory Data Analysis
+│   └── Baseline.ipynb             # Baseline model benchmarking
+│
+├── src/                           # Core application source code
+│   ├── pipelines/
+│   │   ├── __init__.py
+│   │   ├── feature_eng_pipeline.py   # raw → features transformation
+│   │   ├── training_pipeline.py      # features → trained model
+│   │   └── inference_pipeline.py     # new data → predictions
+│   └── utils.py                   # Shared helpers (logger, config loader…)
+│
+├── tests/                         # Automated tests
+│   ├── __init__.py
+│   └── test_training.py           # Unit tests for the training pipeline
+│
+├── .gitlab-ci.yml                 # GitLab CI/CD pipeline definition
+├── docker-compose.yml             # Multi-service Docker orchestration
+├── Dockerfile                     # Container image definition
+├── env.yaml                       # Conda environment (production)
+├── env-dev.yaml                   # Conda environment (development)
+├── Makefile                       # Shortcut commands
+├── requirements-prod.txt          # Production Python dependencies
+└── requirements-dev.txt           # Development Python dependencies
+```
 
 ---
 
-# 🔬 Pipeline
+## 🚀 Quick Start
 
-## 🗄 Dataset
-[//]: # (Short description of the data used)
-Ut dui mi, sodales sollicitudin auctor non, fringilla eu felis. Quisque finibus libero odio, nec dictum est fringilla in.
+### 1. Clone the repository
 
-![Test 1](test.jpeg)
+```bash
+git clone https://github.com/<your-org>/ml-project-template.git
+cd ml-project-template
+```
 
-*Caption*
+### 2. Set up your environment
 
-## 🖨 Pre-processing
-[//]: # (Preprocess applied to the dataset)
-Ut dui mi, sodales sollicitudin auctor non, fringilla eu felis. Quisque finibus libero odio, nec dictum est fringilla in.
+**Option A — pip (recommended for most students)**
 
-## 💻 Model
-[//]: # (Description of the model used)
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vulputate felis sit amet velit mattis, in efficitur turpis gravida. Maecenas lobortis congue ante vitae luctus. Proin quis accumsan felis, at eleifend justo. Duis aliquet libero ac libero imperdiet, quis iaculis sapien aliquet. Proin aliquam purus ante, id convallis nibh hendrerit at. Morbi non libero a dolor sodales viverra in vel sapien. Suspendisse ut auctor mauris, non dignissim lorem. Aliquam laoreet lorem lectus, suscipit feugiat risus viverra vel. Praesent purus metus, iaculis eget lectus et, molestie hendrerit magna.
+```bash
+# Create a virtual environment
+python -m venv .venv
+source .venv/bin/activate        # macOS / Linux
+.venv\Scripts\activate           # Windows
 
-| ![Test 1](test.jpeg) | ![Test 2](test.jpeg) | ![Test 3](test.jpeg) |
-|:--------------------:|:--------------------:|:--------------------:|
-|     *Caption 1*      |     *Caption 2*      |     *Caption 3*      |
+# Install dev dependencies
+pip install -r requirements-dev.txt
+```
 
+**Option B — Conda**
 
-## 🗜 Optimization
-[//]: # (Description of the optimization approach and tool used)
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vulputate felis sit amet velit mattis, in efficitur turpis gravida. Maecenas lobortis congue ante vitae luctus. Proin quis accumsan felis, at eleifend justo. Duis aliquet libero ac libero imperdiet, quis iaculis sapien aliquet. Proin aliquam purus ante, id convallis nibh hendrerit at. Morbi non libero a dolor sodales viverra in vel sapien. Suspendisse ut auctor mauris, non dignissim lorem. Aliquam laoreet lorem lectus, suscipit feugiat risus viverra vel. Praesent purus metus, iaculis eget lectus et, molestie hendrerit magna.
+```bash
+conda env create -f env-dev.yaml
+conda activate ml-project-dev
+```
 
-## 📊 Results
-[//]: # (List of possible metrics)
-**Performance Metrics:**
+### 3. Run the tests to verify the setup
 
-Maecenas nec ligula ac elit convallis aliquam tristique scelerisque ligula. Duis tristique purus in dui maximus, ut fringilla metus commodo. Praesent velit orci, fringilla non arcu id, consectetur dapibus justo. Nulla porta ex tincidunt, dignissim odio ac, maximus lorem. Vestibulum dapibus tellus sem, sit amet egestas est sodales sed. Proin et nibh et augue aliquet tempus id eu nibh.
+```bash
+make test
+# or: pytest tests/ -v
+```
 
-| Model   | Training accuracy | Validation accuracy | Test accuracy |
-|---------|-------------------|---------------------|---------------|
-| Model 1 | **0.736**         | **0.917**           | **0.917**     |
-| Model 2 | 0.615             | 0.750               | 0.750         |
-| Model 3 | 0.529             | 0.833               | 0.833         |
-| Model 4 | 0.464             | 0.417               | 0.417         |
-| Model 5 | 0.819             | 0.833               | 0.833         |
-| Model 6 | 0.857             | 0.833               | 0.833         |
+### 4. Start exploring
+
+Open `notebooks/EDA.ipynb` to begin analysing your data.
 
 ---
 
-# 📂 Contributions
-## 💡 Our innovation
-[//]: # (Description of what was included in the project)
-Maecenas nec ligula ac elit convallis aliquam tristique scelerisque ligula.
+## ⚙️ Configuration
 
-## ⚙ Roles
-[//]: # (Description of student roles)
-- **Name Surname1**: Maecenas nec ligula ac elit convallis aliquam tristique scelerisque ligula.
-- **Name Surname2**: Duis tristique purus in dui maximus, ut fringilla metus commodo.
-- **Name Surname3**: Praesent velit orci, fringilla non arcu id, consectetur dapibus justo.
-- ...
+All behaviour is controlled by YAML config files in `config/`.
 
-## ✅ Checklist
-[//]: # (To-do list for the tasks)
-**List 1:**
-- [x] Element 1
-- [ ] Element 2
-- [ ] Element 3
+| File | Purpose |
+|------|---------|
+| `config/local.yaml` | Use during local development (debug logging, small batches) |
+| `config/prod.yaml`  | Use in CI/CD and production (INFO logging, full dataset) |
 
-**List 2:**
-- [x] Element 1
-- [x] Element 2
+Pass the config path to any entrypoint via `--config`:
 
-**List 3:**
-- [x] Element 1
+```bash
+python entrypoint/train.py --config config/local.yaml
+```
 
 ---
 
-## 📋 Project Structure
-[//]: # (Structure of the folder and the role of the file)
-- `Folder 1`: Maecenas nec ligula ac elit convallis aliquam tristique scelerisque ligula.
-  - `File 1`: Duis tristique purus in dui maximus, ut fringilla metus commodo.
-- `Folder 2`: Praesent velit orci, fringilla non arcu id, consectetur dapibus justo.
-  - `file1`: Maecenas nec ligula ac elit convallis aliquam tristique scelerisque ligula.
+## 🔄 Data Pipeline
+
+Data flows through four numbered stages, each stored in its own directory:
+
+```
+data/01-raw/          ← put your source files here (CSV, JSON, etc.)
+      ↓  FeatureEngPipeline (preprocessing + feature creation)
+data/03-features/     ← model-ready feature matrices
+      ↓  TrainingPipeline
+models/               ← saved model artefacts (.pkl)
+      ↓  InferencePipeline
+data/04-predictions/  ← output predictions
+```
+
+> **Note:** `data/02-preprocessed/` is reserved for an optional intermediate cleaning step before feature engineering.
 
 ---
 
-# 📚 Bibliography
-[//]: # (Insert links and sources of external resource)
-## 📑 Papers
-- **Paper 1**: Aliquam a elementum eros, non suscipit libero. Aenean interdum mollis ligula, nec ornare sapien pellentesque a. In ultricies pellentesque efficitur. [Link paper](https://www.lipsum.com/feed/html)
-- **Paper 2**: Aliquam a elementum eros, non suscipit libero. Aenean interdum mollis ligula, nec ornare sapien pellentesque a. In ultricies pellentesque efficitur. [Link paper](https://www.lipsum.com/feed/html)
-- ...
+## 🏋️ Training
 
-## 🌐 External Resources
-- **Resource 1**: Aliquam a elementum eros, non suscipit libero. Aenean interdum mollis ligula, nec ornare sapien pellentesque a. In ultricies pellentesque efficitur. [Link paper](https://www.lipsum.com/feed/html)
-- **Resource 2**: Aliquam a elementum eros, non suscipit libero. Aenean interdum mollis ligula, nec ornare sapien pellentesque a. In ultricies pellentesque efficitur. [Link paper](https://www.lipsum.com/feed/html)
-- ...
+```bash
+# Using Make
+make train CONFIG=config/local.yaml
+
+# Or directly
+python entrypoint/train.py --config config/local.yaml
+```
+
+The training pipeline will:
+1. Load features from `data/03-features/`
+2. Split data into train / validation / test sets
+3. Train and evaluate the model
+4. Save the model to `models/`
 
 ---
 
-# 🔧 Usage
-[//]: # (Clone repo and installation of the tool)
-## 🧰 Virtual environment
+## 🔮 Inference
 
-Duis tristique purus in dui maximus, ut fringilla metus commodo.
+```bash
+# Using Make
+make inference CONFIG=config/local.yaml INPUT=data/01-raw/new_data.csv
 
-Clone git repo:
+# Or directly
+python entrypoint/inference.py \
+    --config config/local.yaml \
+    --input  data/01-raw/new_data.csv \
+    --output data/04-predictions/results.csv
 ```
-git clone https://github.com/repo/name.git
+
+---
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+make test
+
+# Run with coverage report
+make test-cov
+
+# Run a specific test file
+pytest tests/test_training.py -v
 ```
-Conda installation:
+
+Tests live in `tests/`. Add a new file `tests/test_<module>.py` for each pipeline or utility module you create.
+
+---
+
+## 📓 Notebooks
+
+| Notebook | Purpose |
+|----------|---------|
+| `notebooks/EDA.ipynb` | Explore raw data: distributions, missing values, correlations |
+| `notebooks/Baseline.ipynb` | Establish a simple baseline to benchmark your model against |
+
+> **Best practice:** Notebooks are for exploration only. Once you have working code, move it into `src/pipelines/` so it can be tested and reused.
+
+---
+
+## 🐳 Docker
+
+```bash
+# Build the image
+make docker-build
+
+# Run training in a container
+docker-compose run train
+
+# Run inference in a container
+docker-compose run inference
 ```
-wget https://repo.anaconda.com/miniconda/Miniconda3-py38_4.10.3-Linux-x86_64.sh
-chmod +x Miniconda3-py38_4.10.3-Linux-x86_64.sh
-./Miniconda3-py38_4.10.3-Linux-x86_64.sh
+
+Volumes are mounted so `data/` and `models/` persist outside the container.
+
+---
+
+## 🔧 Make Commands
+
+Run `make help` to see all available commands:
+
+| Command | Description |
+|---------|-------------|
+| `make install` | Install production dependencies |
+| `make install-dev` | Install development dependencies |
+| `make lint` | Run black, isort, flake8 |
+| `make test` | Run the test suite |
+| `make test-cov` | Run tests with coverage |
+| `make train` | Run the training pipeline |
+| `make inference` | Run inference (set `INPUT=`) |
+| `make docker-build` | Build the Docker image |
+| `make docker-train` | Run training inside Docker |
+| `make clean` | Remove `__pycache__` and `.pyc` files |
+
+---
+
+## 🏗️ How to Implement Your Project
+
+Follow these steps to go from template to working model:
+
+### Step 1 — Add your raw data
+Drop your source files into `data/01-raw/`.
+
+### Step 2 — Implement feature engineering
+Open `src/pipelines/feature_eng_pipeline.py` and fill in:
+- `_create_features()` — add derived columns
+- `_encode_categoricals()` — encode string columns
+- `_scale_features()` — normalise numeric columns
+
+### Step 3 — Implement training
+Open `src/pipelines/training_pipeline.py` and fill in:
+- `_train()` — instantiate and fit your model
+- `_evaluate()` — compute and return metrics
+
+### Step 4 — Implement inference
+Open `src/pipelines/inference_pipeline.py` and fill in:
+- `_preprocess()` — apply the same transforms used in training
+- `run()` — load, predict, and save results
+
+### Step 5 — Write tests
+Add tests to `tests/test_training.py` (or create new test files) for each component you implement.
+
+### Step 6 — Update config
+Edit `config/local.yaml` and `config/prod.yaml` with your model's hyperparameters.
+
+---
+
+## 📦 Dependencies
+
+Add your model-specific libraries to the requirements files:
+
 ```
-Duis tristique purus in dui maximus, ut fringilla metus commodo.
+# requirements-prod.txt
+xgboost>=2.0.0
+lightgbm>=4.0.0
+# or: torch, tensorflow, etc.
 ```
-cd folder
-chmod +x installViaConda.sh
-./installViaConda.sh
-```
+
+---
+
+## 🤝 Contributing
+
+1. Create a feature branch: `git checkout -b feature/your-feature`
+2. Make your changes and add tests
+3. Run `make lint && make test` — all checks must pass
+4. Open a Merge Request
+
+---
+
+## 📄 License
+
+This template is provided for educational use. Replace this section with your project's licence.

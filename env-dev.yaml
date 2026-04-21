@@ -1,0 +1,13 @@
+# ─────────────────────────────────────────────
+# env-dev.yaml — Development Conda environment
+# ─────────────────────────────────────────────
+
+name: ml-project-dev
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements-dev.txt
