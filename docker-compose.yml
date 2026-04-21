@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  train:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    command: python entrypoint/train.py --config config/prod.yaml
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  inference:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    command: python entrypoint/inference.py --config config/prod.yaml --input data/01-raw/input.csv
+    environment:
+      - PYTHONUNBUFFERED=1
